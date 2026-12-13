@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="iPod Classic">
+  <title>iPod Classic — iOS 10.3.3</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background: #14161a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ipod-shell {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      height: 100%;
+      max-height: 620px;
+      border-radius: 28px;
+      padding: 18px 18px 22px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(145deg, #e7e9ec 0%, #cfd3d9 48%, #b8bdc5 100%);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.85),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.28),
+        0 20px 50px rgba(0, 0, 0, 0.65);
+      transition: background 0.3s ease;
+    }
+
+    .ipod-shell.theme-black {
+      background: linear-gradient(145deg, #3a3d42 0%, #222428 50%, #141518 100%);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.16),
+        inset 0 -3px 8px rgba(0, 0, 0, 0.7),
+        0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    @media (max-width: 360px) and (max-height: 580px) {
+      .ipod-shell {
+        max-width: 100%;
+        max-height: 100%;
+        border-radius: 0;
+        padding: 14px 14px 16px 14px;
+      }
+    }
+
+    /* LCD Screen Bezel */
+    .screen-bezel {
+      width: 100%;
+      height: 45%;
+      min-height: 215px;
+      background: #0b0c0e;
+      border-radius: 10px;
+      padding: 5px;
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.9),
+        0 1px 1px rgba(255, 255, 255, 0.45);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ipod-shell.theme-black .screen-bezel {
+      box-shadow:
+        inset 0 2px 6px rgba(0, 0, 0, 0.95),
+        0 1px 1px rgba(255, 255, 255, 0.12);
+    }
+
+    .lcd {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 6px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      color: #111;
+    }
+
+    /* Status Bar */
+    .status-bar {
+      height: 24px;
+      min-height: 24px;
+      background: linear-gradient(to bottom, #f4f6f8 0%, #d7dce2 100%);
+      border-bottom: 1px solid #a8afb8;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #1f242b;
+    }
+
+    .status-left {
+      display: flex;
+      align-items: center;
+      width: 46px;
+    }
+
+    .play-indicator {
+      font-size: 10px;
+      color: #2563eb;
+      margin-right: 4px;
+    }
+
+    .status-title {
+      flex: 1;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0 4px;
+    }
+
+    .status-right {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      width: 46px;
+    }
+
+    .battery {
+      width: 22px;
+      height: 11px;
+      border: 1px solid #333;
+      border-radius: 2px;
+      padding: 1px;
+      position: relative;
+      background: #fff;
+    }
+
+    .battery::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: 2px;
+      width: 2px;
+      height: 5px;
+      background: #333;
+      border-radius: 0 1px 1px 0;
+    }
+
+    .battery-fill {
+      width: 82%;
+      height: 100%;
+      background: linear-gradient(to bottom, #7ae582, #2fb344);
+    }
+
+    /* Screen Body */
+    .screen-body {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      background: #fff;
+    }
+
+    /* Split Screen Menu */
+    .menu-view {
+      width: 100%;
+      height: 100%;
+      display: flex;
+    }
+
+    .menu-list-pane {
+      width: 55%;
+      height: 100%;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      border-right: 1px solid #d4d8de;
+      background: #ffffff;
+    }
+
+    .menu-list-pane.full-width {
+      width: 100%;
+      border-right: none;
+    }
+
+    .menu-item {
+      height: 27px;
+      padding: 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+      color: #111;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .menu-item-label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      flex: 1;
+      margin-right: 4px;
+    }
+
+    .menu-item-meta {
+      font-size: 11px;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .menu-item.active {
+      background: linear-gradient(to bottom, #4b9cf9 0%, #1d6fe2 100%);
+      color: #ffffff;
+    }
+
+    .menu-item.active .menu-item-meta {
+      color: #dbeafe;
+    }
+
+    .menu-preview-pane {
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(160deg, #f3f5f8 0%, #dfe4ec 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .preview-art {
+      width: 82px;
+      height: 82px;
+      border-radius: 6px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .preview-caption {
+      font-size: 11px;
+      font-weight: 600;
+      color: #374151;
+      line-height: 1.25;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .preview-sub {
+      font-size: 10px;
+      color: #6b7280;
+      margin-top: 2px;
+    }
+
+    /* Now Playing View */
+    .now-playing-view {
+      width: 100%;
+      height: 100%;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 10px 12px 9px 12px;
+      background: linear-gradient(to bottom, #ffffff 0%, #eef2f7 100%);
+    }
+
+    .now-playing-view.visible {
+      display: flex;
+    }
+
+    .np-top {
+      display: flex;
+      align-items: center;
+      flex: 1;
+    }
+
+    .np-art {
+      width: 96px;
+      height: 96px;
+      min-width: 96px;
+      border-radius: 5px;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      color: #fff;
+      margin-right: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .np-art::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 45%;
+      background: linear-gradient(to bottom, rgba(255,255,255,0.28), rgba(255,255,255,0));
+      pointer-events: none;
+    }
+
+    .np-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .np-track-num {
+      font-size: 10px;
+      color: #6b7280;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .np-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111827;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 3px;
+    }
+
+    .np-artist {
+      font-size: 12px;
+      font-weight: 600;
+      color: #4b5563;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 2px;
+    }
+
+    .np-album {
+      font-size: 11px;
+      color: #6b7280;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .np-badges {
+      display: flex;
+      margin-top: 6px;
+    }
+
+    .np-badge {
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border-radius: 3px;
+      background: #e5e7eb;
+      color: #4b5563;
+      margin-right: 5px;
+    }
+
+    .np-badge.on {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    /* Progress Bar */
+    .np-progress-wrap {
+      width: 100%;
+      padding-top: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #d1d5db;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(to bottom, #60a5fa 0%, #2563eb 100%);
+    }
+
+    .progress-times {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      color: #4b5563;
+      margin-top: 3px;
+    }
+
+    /* Volume Overlay */
+    .volume-toast {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 12px;
+      background: rgba(17, 24, 39, 0.88);
+      color: #fff;
+      border-radius: 8px;
+      padding: 7px 10px;
+      display: none;
+      align-items: center;
+      z-index: 20;
+    }
+
+    .volume-toast.visible {
+      display: flex;
+    }
+
+    .volume-label {
+      font-size: 10px;
+      font-weight: 700;
+      margin-right: 8px;
+      white-space: nowrap;
+    }
+
+    .volume-bar-bg {
+      flex: 1;
+      height: 7px;
+      background: #4b5563;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .volume-bar-fill {
+      height: 100%;
+      width: 75%;
+      background: linear-gradient(to right, #60a5fa, #3b82f6);
+    }
+
+    /* Click Wheel Area */
+    .wheel-area {
+      flex: 1;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding-top: 10px;
+    }
+
+    .click-wheel {
+      position: relative;
+      width: 226px;
+      height: 226px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #f1f3f5 75%, #dfe3e8 100%);
+      box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.22),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.1);
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ipod-shell.theme-black .click-wheel {
+      background: radial-gradient(circle at 50% 45%, #2f3237 0%, #232529 75%, #191a1d 100%);
+      box-shadow:
+        0 4px 10px rgba(0, 0, 0, 0.5),
+        inset 0 1px 2px rgba(255, 255, 255, 0.12),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.4);
+    }
+
+    .wheel-btn {
+      position: absolute;
+      background: transparent;
+      border: none;
+      color: #6b7280;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      padding: 10px 14px;
+      outline: none;
+    }
+
+    .ipod-shell.theme-black .wheel-btn {
+      color: #d1d5db;
+    }
+
+    .wheel-btn:active {
+      opacity: 0.55;
+    }
+
+    .btn-menu {
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .btn-prev {
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+    }
+
+    .btn-next {
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+    }
+
+    .btn-play {
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 13px;
+    }
+
+    .center-btn {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 1px solid #c4c9d0;
+      background: linear-gradient(145deg, #d8dce2 0%, #eef0f3 100%);
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.14),
+        0 1px 2px rgba(255, 255, 255, 0.8);
+      cursor: pointer;
+      outline: none;
+    }
+
+    .ipod-shell.theme-black .center-btn {
+      border-color: #141518;
+      background: linear-gradient(145deg, #1a1b1f 0%, #2c2f35 100%);
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.6),
+        0 1px 2px rgba(255, 255, 255, 0.08);
+    }
+
+    .center-btn:active {
+      transform: scale(0.96);
+    }
+
+    .wheel-hint {
+      margin-top: 8px;
+      font-size: 10px;
+      color: rgba(60, 65, 75, 0.78);
+      text-align: center;
+    }
+
+    .ipod-shell.theme-black .wheel-hint {
+      color: rgba(200, 205, 215, 0.65);
+    }
+
+    #fileInput {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="ipod-shell" id="ipodShell">
+    <div class="screen-bezel">
+      <div class="lcd">
+        <div class="status-bar">
+          <div class="status-left">
+            <span class="play-indicator" id="playIndicator">&#9646;&#9646;</span>
+          </div>
+          <div class="status-title" id="statusTitle">iPod</div>
+          <div class="status-right">
+            <div class="battery"><div class="battery-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="screen-body">
+          <!-- Menu View -->
+          <div class="menu-view" id="menuView">
+            <div class="menu-list-pane" id="menuList"></div>
+            <div class="menu-preview-pane" id="menuPreview">
+              <div class="preview-art" id="previewArt" style="background: linear-gradient(135deg, #2563eb, #7c3aed);">&#9835;</div>
+              <div class="preview-caption" id="previewCaption">iPod Classic</div>
+              <div class="preview-sub" id="previewSub">iOS 10.3.3 Ready</div>
+            </div>
+          </div>
+
+          <!-- Now Playing View -->
+          <div class="now-playing-view" id="nowPlayingView">
+            <div class="np-top">
+              <div class="np-art" id="npArt" style="background: linear-gradient(135deg, #2563eb, #7c3aed);">&#9835;</div>
+              <div class="np-info">
+                <div class="np-track-num" id="npTrackNum">1 of 4</div>
+                <div class="np-title" id="npTitle">Midnight Drive</div>
+                <div class="np-artist" id="npArtist">Synth Demo</div>
+                <div class="np-album" id="npAlbum">iPod Classics</div>
+                <div class="np-badges">
+                  <span class="np-badge" id="badgeShuffle">SHUFFLE</span>
+                  <span class="np-badge" id="badgeRepeat">REPEAT</span>
+                </div>
+              </div>
+            </div>
+            <div class="np-progress-wrap">
+              <div class="progress-track" id="progressTrack">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <div class="progress-times">
+                <span id="timeElapsed">0:00</span>
+                <span id="timeRemaining">-0:00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Volume Toast -->
+          <div class="volume-toast" id="volumeToast">
+            <span class="volume-label">VOL</span>
+            <div class="volume-bar-bg">
+              <div class="volume-bar-fill" id="volumeFill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wheel-area">
+      <div class="click-wheel" id="clickWheel">
+        <button class="wheel-btn btn-menu" id="btnMenu" type="button">MENU</button>
+        <button class="wheel-btn btn-prev" id="btnPrev" type="button">&#9664;&#9664;</button>
+        <button class="wheel-btn btn-next" id="btnNext" type="button">&#9654;&#9654;</button>
+        <button class="wheel-btn btn-play" id="btnPlay" type="button">&#9654;&#10074;&#10074;</button>
+        <button class="center-btn" id="btnSelect" type="button" aria-label="Select"></button>
+      </div>
+      <div class="wheel-hint">Xoay vòng Click Wheel để cuộn hoặc chỉnh âm lượng</div>
+    </div>
+  </div>
+
+  <input type="file" id="fileInput" accept="audio/*,.mp3,.m4a,.wav,.aac" multiple>
+
+  <script>
+    (function () {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      var audioCtx = null;
+
+      function ensureAudioCtx() {
+        if (!audioCtx && AudioCtx) {
+          audioCtx = new AudioCtx();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      var state = {
+        shellTheme: 'silver',
+        clickSound: true,
+        shuffle: false,
+        repeat: false,
+        volume: 0.75,
+        isPlaying: false,
+        currentTrackIndex: 0,
+        currentTime: 0,
+        duration: 48,
+        menuStack: [],
+        selectedIndex: 0,
+        view: 'menu', // 'menu' | 'nowPlaying'
+        tracks: [
+          {
+            id: 'demo-1',
+            title: 'Midnight Drive (Demo)',
+            artist: 'iPod Synth',
+            album: '2007 Nostalgia',
+            duration: 48,
+            color: 'linear-gradient(135deg, #2563eb, #7c3aed)',
+            notes: [261.63, 329.63, 392.00, 523.25, 392.00, 329.63],
+            tempo: 0.35,
+            isDemo: true
+          },
+          {
+            id: 'demo-2',
+            title: 'Sunset Boulevard (Demo)',
+            artist: 'Classic Wave',
+            album: '2007 Nostalgia',
+            duration: 42,
+            color: 'linear-gradient(135deg, #f97316, #db2777)',
+            notes: [220.00, 261.63, 329.63, 440.00, 392.00, 329.63],
+            tempo: 0.42,
+            isDemo: true
+          },
+          {
+            id: 'demo-3',
+            title: 'Rainy Cafe (Demo)',
+            artist: 'Lo-Fi Pocket',
+            album: 'Click Wheel Sessions',
+            duration: 54,
+            color: 'linear-gradient(135deg, #059669, #0284c7)',
+            notes: [196.00, 246.94, 293.66, 392.00, 349.23, 293.66],
+            tempo: 0.48,
+            isDemo: true
+          }
+        ]
+      };
+
+      var htmlAudio = new Audio();
+      htmlAudio.volume = state.volume;
+      var demoTimer = null;
+      var demoStep = 0;
+      var volumeToastTimer = null;
+
+      // DOM elements
+      var ipodShell = document.getElementById('ipodShell');
+      var statusTitle = document.getElementById('statusTitle');
+      var playIndicator = document.getElementById('playIndicator');
+      var menuView = document.getElementById('menuView');
+      var menuList = document.getElementById('menuList');
+      var menuPreview = document.getElementById('menuPreview');
+      var previewArt = document.getElementById('previewArt');
+      var previewCaption = document.getElementById('previewCaption');
+      var previewSub = document.getElementById('previewSub');
+      var nowPlayingView = document.getElementById('nowPlayingView');
+      var npArt = document.getElementById('npArt');
+      var npTrackNum = document.getElementById('npTrackNum');
+      var npTitle = document.getElementById('npTitle');
+      var npArtist = document.getElementById('npArtist');
+      var npAlbum = document.getElementById('npAlbum');
+      var badgeShuffle = document.getElementById('badgeShuffle');
+      var badgeRepeat = document.getElementById('badgeRepeat');
+      var progressTrack = document.getElementById('progressTrack');
+      var progressFill = document.getElementById('progressFill');
+      var timeElapsed = document.getElementById('timeElapsed');
+      var timeRemaining = document.getElementById('timeRemaining');
+      var volumeToast = document.getElementById('volumeToast');
+      var volumeFill = document.getElementById('volumeFill');
+      var fileInput = document.getElementById('fileInput');
+      var clickWheel = document.getElementById('clickWheel');
+
+      function playClickTick() {
+        if (!state.clickSound) return;
+        try {
+          ensureAudioCtx();
+          if (!audioCtx) return;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(1200, audioCtx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(300, audioCtx.currentTime + 0.018);
+          gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.018);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.02);
+        } catch (e) {}
+      }
+
+      function playDemoNote(freq, dur) {
+        try {
+          ensureAudioCtx();
+          if (!audioCtx) return;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          gain.gain.linearRampToValueAtTime(0.18 * state.volume, audioCtx.currentTime + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + dur + 0.02);
+        } catch (e) {}
+      }
+
+      function formatTime(sec) {
+        if (!sec || isNaN(sec) || sec < 0) sec = 0;
+        var m = Math.floor(sec / 60);
+        var s = Math.floor(sec % 60);
+        return m + ':' + (s < 10 ? '0' + s : s);
+      }
+
+      function getCurrentMenu() {
+        if (state.menuStack.length === 0) {
+          return {
+            title: 'iPod',
+            showPreview: true,
+            items: [
+              { label: 'Music', arrow: true, action: 'submenu', target: 'music' },
+              { label: 'Add Songs (MP3/M4A)', arrow: false, action: 'addFiles' },
+              { label: 'Shuffle Songs', arrow: false, action: 'shuffleAll' },
+              { label: 'Now Playing', arrow: true, action: 'nowPlaying' },
+              { label: 'Settings', arrow: true, action: 'submenu', target: 'settings' }
+            ]
+          };
+        }
+        var top = state.menuStack[state.menuStack.length - 1];
+        if (top === 'music') {
+          return {
+            title: 'Music',
+            showPreview: true,
+            items: [
+              { label: 'Songs (' + state.tracks.length + ')', arrow: true, action: 'submenu', target: 'songs' },
+              { label: 'Add Local Music...', arrow: false, action: 'addFiles' },
+              { label: 'Now Playing', arrow: true, action: 'nowPlaying' }
+            ]
+          };
+        }
+        if (top === 'songs') {
+          var songItems = state.tracks.map(function (t, idx) {
+            return {
+              label: t.title,
+              meta: t.isDemo ? 'Demo' : 'File',
+              action: 'playTrack',
+              index: idx,
+              track: t
+            };
+          });
+          return {
+            title: 'Songs',
+            showPreview: false,
+            items: songItems
+          };
+        }
+        if (top === 'settings') {
+          return {
+            title: 'Settings',
+            showPreview: true,
+            items: [
+              { label: 'Shell: ' + (state.shellTheme === 'silver' ? 'Silver' : 'Black'), action: 'toggleTheme' },
+              { label: 'Click Sound: ' + (state.clickSound ? 'On' : 'Off'), action: 'toggleClick' },
+              { label: 'Shuffle: ' + (state.shuffle ? 'On' : 'Off'), action: 'toggleShuffle' },
+              { label: 'Repeat: ' + (state.repeat ? 'All' : 'Off'), action: 'toggleRepeat' }
+            ]
+          };
+        }
+        return { title: 'iPod', showPreview: true, items: [] };
+      }
+
+      function renderMenu() {
+        var menu = getCurrentMenu();
+        if (state.selectedIndex >= menu.items.length) {
+          state.selectedIndex = Math.max(0, menu.items.length - 1);
+        }
+        statusTitle.textContent = state.view === 'nowPlaying' ? 'Now Playing' : menu.title;
+
+        if (menu.showPreview) {
+          menuList.classList.remove('full-width');
+          menuPreview.style.display = 'flex';
+        } else {
+          menuList.classList.add('full-width');
+          menuPreview.style.display = 'none';
+        }
+
+        menuList.innerHTML = '';
+        menu.items.forEach(function (item, idx) {
+          var row = document.createElement('div');
+          row.className = 'menu-item' + (idx === state.selectedIndex ? ' active' : '');
+          var labelSpan = document.createElement('span');
+          labelSpan.className = 'menu-item-label';
+          labelSpan.textContent = item.label;
+          row.appendChild(labelSpan);
+
+          var metaSpan = document.createElement('span');
+          metaSpan.className = 'menu-item-meta';
+          metaSpan.textContent = item.arrow ? '>' : (item.meta || '');
+          row.appendChild(metaSpan);
+
+          row.addEventListener('click', function () {
+            state.selectedIndex = idx;
+            renderMenu();
+            activateSelectedItem();
+          });
+          menuList.appendChild(row);
+        });
+
+        var activeEl = menuList.querySelector('.menu-item.active');
+        if (activeEl && activeEl.scrollIntoView) {
+          activeEl.scrollIntoView({ block: 'nearest' });
+        }
+
+        var currentTrack = state.tracks[state.currentTrackIndex];
+        if (currentTrack) {
+          previewArt.style.background = currentTrack.color;
+          previewCaption.textContent = currentTrack.title;
+          previewSub.textContent = state.isPlaying ? 'Playing' : (state.tracks.length + ' tracks');
+        }
+      }
+
+      function renderNowPlaying() {
+        var track = state.tracks[state.currentTrackIndex];
+        if (!track) return;
+        npArt.style.background = track.color;
+        npTrackNum.textContent = (state.currentTrackIndex + 1) + ' of ' + state.tracks.length;
+        npTitle.textContent = track.title;
+        npArtist.textContent = track.artist;
+        npAlbum.textContent = track.album;
+        badgeShuffle.className = 'np-badge' + (state.shuffle ? ' on' : '');
+        badgeRepeat.className = 'np-badge' + (state.repeat ? ' on' : '');
+
+        var dur = track.isDemo ? track.duration : (htmlAudio.duration || track.duration || 0);
+        var cur = track.isDemo ? state.currentTime : (htmlAudio.currentTime || 0);
+        var pct = dur > 0 ? Math.min(100, (cur / dur) * 100) : 0;
+        progressFill.style.width = pct + '%';
+        timeElapsed.textContent = formatTime(cur);
+        timeRemaining.textContent = '-' + formatTime(Math.max(0, dur - cur));
+      }
+
+      function renderView() {
+        playIndicator.innerHTML = state.isPlaying ? '&#9654;' : '&#9646;&#9646;';
+        if (state.view === 'nowPlaying') {
+          menuView.style.display = 'none';
+          nowPlayingView.classList.add('visible');
+          statusTitle.textContent = 'Now Playing';
+          renderNowPlaying();
+        } else {
+          nowPlayingView.classList.remove('visible');
+          menuView.style.display = 'flex';
+          renderMenu();
+        }
+      }
+
+      function stopDemoLoop() {
+        if (demoTimer) {
+          clearInterval(demoTimer);
+          demoTimer = null;
+        }
+      }
+
+      function startPlayback(resetTime) {
+        var track = state.tracks[state.currentTrackIndex];
+        if (!track) return;
+        ensureAudioCtx();
+        stopDemoLoop();
+
+        if (track.isDemo) {
+          htmlAudio.pause();
+          if (resetTime) {
+            state.currentTime = 0;
+            demoStep = 0;
+          }
+          state.isPlaying = true;
+          demoTimer = setInterval(function () {
+            if (!state.isPlaying) return;
+            var note = track.notes[demoStep % track.notes.length];
+            playDemoNote(note, track.tempo * 0.9);
+            demoStep += 1;
+            state.currentTime += track.tempo;
+            if (state.currentTime >= track.duration) {
+              nextTrack(true);
+            } else {
+              renderNowPlaying();
+            }
+          }, track.tempo * 1000);
+        } else {
+          if (resetTime || htmlAudio.src !== track.url) {
+            htmlAudio.src = track.url;
+          }
+          htmlAudio.volume = state.volume;
+          htmlAudio.play().catch(function () {});
+          state.isPlaying = true;
+        }
+        renderView();
+      }
+
+      function pausePlayback() {
+        state.isPlaying = false;
+        stopDemoLoop();
+        htmlAudio.pause();
+        renderView();
+      }
+
+      function togglePlayPause() {
+        playClickTick();
+        if (state.isPlaying) {
+          pausePlayback();
+        } else {
+          startPlayback(false);
+        }
+      }
+
+      function nextTrack(autoAdvance) {
+        if (!autoAdvance) playClickTick();
+        if (state.tracks.length === 0) return;
+        if (state.shuffle && state.tracks.length > 1) {
+          var nextIdx = state.currentTrackIndex;
+          while (nextIdx === state.currentTrackIndex) {
+            nextIdx = Math.floor(Math.random() * state.tracks.length);
+          }
+          state.currentTrackIndex = nextIdx;
+        } else {
+          if (autoAdvance && !state.repeat && state.currentTrackIndex === state.tracks.length - 1) {
+            pausePlayback();
+            state.currentTime = 0;
+            renderNowPlaying();
+            return;
+          }
+          state.currentTrackIndex = (state.currentTrackIndex + 1) % state.tracks.length;
+        }
+        startPlayback(true);
+      }
+
+      function prevTrack() {
+        playClickTick();
+        var track = state.tracks[state.currentTrackIndex];
+        var cur = track && track.isDemo ? state.currentTime : htmlAudio.currentTime;
+        if (cur > 3) {
+          if (track.isDemo) {
+            state.currentTime = 0;
+          } else {
+            htmlAudio.currentTime = 0;
+          }
+          renderNowPlaying();
+          return;
+        }
+        state.currentTrackIndex = (state.currentTrackIndex - 1 + state.tracks.length) % state.tracks.length;
+        startPlayback(true);
+      }
+
+      function showVolumeToast() {
+        volumeFill.style.width = Math.round(state.volume * 100) + '%';
+        volumeToast.classList.add('visible');
+        if (volumeToastTimer) clearTimeout(volumeToastTimer);
+        volumeToastTimer = setTimeout(function () {
+          volumeToast.classList.remove('visible');
+        }, 1200);
+      }
+
+      function activateSelectedItem() {
+        playClickTick();
+        var menu = getCurrentMenu();
+        var item = menu.items[state.selectedIndex];
+        if (!item) return;
+
+        if (item.action === 'submenu') {
+          state.menuStack.push(item.target);
+          state.selectedIndex = 0;
+          renderView();
+        } else if (item.action === 'nowPlaying') {
+          state.view = 'nowPlaying';
+          renderView();
+        } else if (item.action === 'playTrack') {
+          state.currentTrackIndex = item.index;
+          state.view = 'nowPlaying';
+          startPlayback(true);
+        } else if (item.action === 'addFiles') {
+          fileInput.click();
+        } else if (item.action === 'shuffleAll') {
+          state.shuffle = true;
+          state.currentTrackIndex = Math.floor(Math.random() * state.tracks.length);
+          state.view = 'nowPlaying';
+          startPlayback(true);
+        } else if (item.action === 'toggleTheme') {
+          state.shellTheme = state.shellTheme === 'silver' ? 'black' : 'silver';
+          ipodShell.className = 'ipod-shell' + (state.shellTheme === 'black' ? ' theme-black' : '');
+          renderMenu();
+        } else if (item.action === 'toggleClick') {
+          state.clickSound = !state.clickSound;
+          renderMenu();
+        } else if (item.action === 'toggleShuffle') {
+          state.shuffle = !state.shuffle;
+          renderMenu();
+        } else if (item.action === 'toggleRepeat') {
+          state.repeat = !state.repeat;
+          renderMenu();
+        }
+      }
+
+      function goBackMenu() {
+        playClickTick();
+        if (state.view === 'nowPlaying') {
+          state.view = 'menu';
+          renderView();
+          return;
+        }
+        if (state.menuStack.length > 0) {
+          state.menuStack.pop();
+          state.selectedIndex = 0;
+          renderView();
+        }
+      }
+
+      function scrollMenu(delta) {
+        if (state.view === 'nowPlaying') {
+          state.volume = Math.max(0, Math.min(1, state.volume + delta * 0.05));
+          htmlAudio.volume = state.volume;
+          playClickTick();
+          showVolumeToast();
+          return;
+        }
+        var menu = getCurrentMenu();
+        if (menu.items.length === 0) return;
+        var next = Math.max(0, Math.min(menu.items.length - 1, state.selectedIndex + delta));
+        if (next !== state.selectedIndex) {
+          state.selectedIndex = next;
+          playClickTick();
+          renderMenu();
+        }
+      }
+
+      // File Input for local MP3 / M4A
+      fileInput.addEventListener('change', function (e) {
+        var files = e.target.files;
+        if (!files || files.length === 0) return;
+        var palette = [
+          'linear-gradient(135deg, #2563eb, #06b6d4)',
+          'linear-gradient(135deg, #db2777, #f59e0b)',
+          'linear-gradient(135deg, #4f46e5, #9333ea)',
+          'linear-gradient(135deg, #059669, #10b981)'
+        ];
+        var firstAddedIdx = state.tracks.length;
+        for (var i = 0; i < files.length; i++) {
+          var f = files[i];
+          var url = URL.createObjectURL(f);
+          var cleanName = f.name.replace(/\.[^/.]+$/, '');
+          state.tracks.push({
+            id: 'local-' + Date.now() + '-' + i,
+            title: cleanName,
+            artist: 'Local Audio',
+            album: 'iPhone Library',
+            duration: 0,
+            color: palette[(firstAddedIdx + i) % palette.length],
+            url: url,
+            isDemo: false
+          });
+        }
+        state.currentTrackIndex = firstAddedIdx;
+        state.view = 'nowPlaying';
+        startPlayback(true);
+        fileInput.value = '';
+      });
+
+      htmlAudio.addEventListener('timeupdate', function () {
+        if (state.view === 'nowPlaying') {
+          renderNowPlaying();
+        }
+      });
+
+      htmlAudio.addEventListener('ended', function () {
+        nextTrack(true);
+      });
+
+      // Click progress bar to seek
+      progressTrack.addEventListener('click', function (e) {
+        var rect = progressTrack.getBoundingClientRect();
+        var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        var track = state.tracks[state.currentTrackIndex];
+        if (!track) return;
+        if (track.isDemo) {
+          state.currentTime = ratio * track.duration;
+        } else if (htmlAudio.duration) {
+          htmlAudio.currentTime = ratio * htmlAudio.duration;
+        }
+        renderNowPlaying();
+      });
+
+      // Buttons
+      document.getElementById('btnMenu').addEventListener('click', goBackMenu);
+      document.getElementById('btnSelect').addEventListener('click', activateSelectedItem);
+      document.getElementById('btnPlay').addEventListener('click', togglePlayPause);
+      document.getElementById('btnNext').addEventListener('click', function () { nextTrack(false); });
+      document.getElementById('btnPrev').addEventListener('click', prevTrack);
+
+      // Circular Click Wheel Drag Gesture (iOS Safari + Desktop compatible)
+      var wheelDragging = false;
+      var lastAngle = null;
+      var accumAngle = 0;
+
+      function getPointerAngle(clientX, clientY) {
+        var rect = clickWheel.getBoundingClientRect();
+        var cx = rect.left + rect.width / 2;
+        var cy = rect.top + rect.height / 2;
+        return Math.atan2(clientY - cy, clientX - cx) * (180 / Math.PI);
+      }
+
+      function isInsideRing(clientX, clientY) {
+        var rect = clickWheel.getBoundingClientRect();
+        var cx = rect.left + rect.width / 2;
+        var cy = rect.top + rect.height / 2;
+        var dist = Math.sqrt(Math.pow(clientX - cx, 2) + Math.pow(clientY - cy, 2));
+        return dist > 42 && dist < rect.width / 2 + 12;
+      }
+
+      function handleWheelMove(clientX, clientY) {
+        if (!wheelDragging) return;
+        var angle = getPointerAngle(clientX, clientY);
+        var diff = angle - lastAngle;
+        if (diff > 180) diff -= 360;
+        if (diff < -180) diff += 360;
+        accumAngle += diff;
+        lastAngle = angle;
+
+        var stepDeg = 22;
+        if (accumAngle >= stepDeg) {
+          scrollMenu(1);
+          accumAngle = 0;
+        } else if (accumAngle <= -stepDeg) {
+          scrollMenu(-1);
+          accumAngle = 0;
+        }
+      }
+
+      clickWheel.addEventListener('touchstart', function (e) {
+        if (e.target.id === 'btnSelect') return;
+        var t = e.touches[0];
+        if (isInsideRing(t.clientX, t.clientY)) {
+          wheelDragging = true;
+          lastAngle = getPointerAngle(t.clientX, t.clientY);
+          accumAngle = 0;
+        }
+      }, { passive: true });
+
+      clickWheel.addEventListener('touchmove', function (e) {
+        if (!wheelDragging) return;
+        e.preventDefault();
+        var t = e.touches[0];
+        handleWheelMove(t.clientX, t.clientY);
+      }, { passive: false });
+
+      clickWheel.addEventListener('touchend', function () {
+        wheelDragging = false;
+        lastAngle = null;
+      });
+
+      clickWheel.addEventListener('mousedown', function (e) {
+        if (e.target.tagName === 'BUTTON') return;
+        if (isInsideRing(e.clientX, e.clientY)) {
+          wheelDragging = true;
+          lastAngle = getPointerAngle(e.clientX, e.clientY);
+          accumAngle = 0;
+        }
+      });
+
+      window.addEventListener('mousemove', function (e) {
+        if (wheelDragging) {
+          handleWheelMove(e.clientX, e.clientY);
+        }
+      });
+
+      window.addEventListener('mouseup', function () {
+        wheelDragging = false;
+        lastAngle = null;
+      });
+
+      // Mouse wheel & Keyboard support for desktop testing
+      clickWheel.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        scrollMenu(e.deltaY > 0 ? 1 : -1);
+      }, { passive: false });
+
+      window.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowDown') scrollMenu(1);
+        else if (e.key === 'ArrowUp') scrollMenu(-1);
+        else if (e.key === 'Enter') activateSelectedItem();
+        else if (e.key === 'Escape' || e.key === 'Backspace') goBackMenu();
+        else if (e.key === ' ') {
+          e.preventDefault();
+          togglePlayPause();
+        }
+      });
+
+      renderView();
+    })();
+  </script>
+</body>
+</html>
