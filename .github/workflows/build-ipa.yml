@@ -1,0 +1,38 @@
+name: Build iPodClassic IPA (iOS 10.3.3)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build unsigned .app
+        run: |
+          xcodebuild -project iPodClassic.xcodeproj \
+            -target iPodClassic \
+            -configuration Release \
+            -sdk iphoneos \
+            ARCHS=arm64 \
+            IPHONEOS_DEPLOYMENT_TARGET=10.3 \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Release-iphoneos/iPodClassic.app Payload/
+          zip -r iPodClassic-iOS10.3.3.ipa Payload
+
+      - name: Upload IPA Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: iPodClassic-iOS10.3.3-IPA
+          path: iPodClassic-iOS10.3.3.ipa
